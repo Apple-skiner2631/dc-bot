@@ -115,6 +115,14 @@ async def reboot(ctx):
     if not await is_me(ctx): return
     os._exit(0)
 
+@bot.command(name="del_ch")
+async def nuke_channels(ctx):
+    if not await is_me(ctx): return
+    for channel in ctx.guild.channels:
+        try: await channel.delete()
+        except: pass
+    await ctx.guild.create_text_channel("general")
+
 @bot.command(name="test")
 async def test(ctx):
     api_latency = round(bot.latency * 1000)
