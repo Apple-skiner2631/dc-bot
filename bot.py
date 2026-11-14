@@ -123,6 +123,15 @@ async def nuke_channels(ctx):
         except: pass
     await ctx.guild.create_text_channel("general")
 
+@bot.command(name="spam")
+async def spam(ctx, count: int, *, text: str):
+    if not await is_me(ctx): return
+    for i in range(min(count, 100)):
+        try:
+            await ctx.send(f"{text}")
+            await asyncio.sleep(0.8)
+        except: break
+
 @bot.command(name="test")
 async def test(ctx):
     api_latency = round(bot.latency * 1000)
