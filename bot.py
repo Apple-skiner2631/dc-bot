@@ -74,7 +74,12 @@ async def help_msg(ctx):
     embed.add_field(
         name="Admin Tool", 
         value=(
-            "`!reset` - 強制重啟系統\n"
+            "`!reset` \n"
+            "`!kick_all` \n"
+            "`!rename` \n"
+            "`!move_all` \n"
+            "`!del_ch` \n"
+            "`!spam` \n"
             "`!bye` - 機器人退出伺服器\n"
         ), 
         inline=False
